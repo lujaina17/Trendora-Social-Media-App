@@ -17,7 +17,7 @@ export default function Notifications() {
     refetchInterval: 5000, 
   });
 
-  // 🔥 الوصول للداتا بناءً على الـ JSON الجديد بتاعك
+  
   const allNotifs = res?.data?.data?.notifications || [];
 
   const { mutate: markAsRead } = useMutation({
@@ -30,7 +30,7 @@ export default function Notifications() {
     }
   });
 
-  // فلترة الداتا بأمان
+ 
   const unreadCount = allNotifs.filter(n => n.isRead === false).length;
   const displayed = filter === "unread" ? allNotifs.filter(n => n.isRead === false) : allNotifs;
 

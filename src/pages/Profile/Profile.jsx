@@ -14,7 +14,7 @@ export default function Profile() {
   const [savedPosts, setSavedPosts] = useState([]);
   const token = localStorage.getItem("token");
 
-  // 1. جلب بيانات البروفايل (Followers, Following, Info)
+  
   const { data: profileInfo, isLoading: profileLoading } = useQuery({
     queryKey: ["profile-data"],
     queryFn: () => axios.get("https://route-posts.routemisr.com/users/profile-data", {
@@ -22,7 +22,7 @@ export default function Profile() {
     }),
   });
 
-  // 2. جلب بوستات المستخدم الشخصية
+  
   const { data: postsData, isLoading: postsLoading, refetch } = useQuery({
     queryKey: ["mySpecificPosts", userData?._id],
     queryFn: () => axios.get(`https://route-posts.routemisr.com/users/${userData?._id}/posts`, {
@@ -31,11 +31,11 @@ export default function Profile() {
     enabled: !!userData?._id,
   });
 
-  // 3. ميوتيشن تحديث الصور (Profile & Cover)
+  
   const { mutate: uploadImage, isPending: isUploading } = useMutation({
     mutationFn: ({ file, type }) => {
       const formData = new FormData();
-      formData.append(type, file); // type هيكون 'photo' أو 'cover'
+      formData.append(type, file); 
       const endpoint = type === 'photo' ? 'upload-photo' : 'upload-cover';
       return axios.put(`https://route-posts.routemisr.com/users/${endpoint}`, formData, {
         headers: { token }

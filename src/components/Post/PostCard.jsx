@@ -14,23 +14,22 @@ import {
 } from "@heroui/react";
 
 export default function PostCard({ post, from, callBack }) {
-    // 1. التحكم في إظهار وإخفاء الكومنتات
+    
     const [showCommentInput, setShowCommentInput] = useState(false);
 
-    // 2. التحكم في مودال المسح (Delete)
     const { 
         isOpen: isDeleteOpen, 
         onOpen: onOpenDelete, 
         onOpenChange: onDeleteChange 
     } = useDisclosure();
 
-    // لو مفيش بوست ميرجعش حاجة عشان ميعملش Error
+    
     if (!post) return null;
 
     return (
         <div className="bg-white md:w-full rounded-xl shadow-md h-auto py-3 px-4 my-5 border border-gray-100 transition-all hover:shadow-lg">
             
-            {/* الجزء العلوي: اسم اليوزر، صورته، وزرار المسح/التعديل */}
+            
             <PostHeader 
                 post={post} 
                 onDelete={onOpenDelete} 
@@ -38,17 +37,15 @@ export default function PostCard({ post, from, callBack }) {
                 onUnsave={callBack} 
             />
 
-            {/* محتوى البوست: الكلام والصورة */}
             <PostContent post={post} />
 
-            {/* أزرار التفاعل: Like, Comment, Share */}
-            {/* الـ Logic بتاع اللايك السريع والشير (Facebook Style) موجود جوه الكومبوننت ده */}
+            
             <PostReactions 
                 post={post} 
                 onCommentClick={() => setShowCommentInput(!showCommentInput)} 
             />
 
-            {/* قسم الكومنتات: بيظهر ويختفي بناءً على showCommentInput */}
+            
             <PostComments 
                 post={post} 
                 from={from} 
@@ -57,7 +54,7 @@ export default function PostCard({ post, from, callBack }) {
                 setShow={setShowCommentInput} 
             />
 
-            {/* مودال تأكيد المسح (HeroUI Modal) */}
+            
             <Modal 
                 isOpen={isDeleteOpen} 
                 onOpenChange={onDeleteChange}
@@ -80,7 +77,7 @@ export default function PostCard({ post, from, callBack }) {
                                 <Button 
                                     color="danger" 
                                     onPress={() => {
-                                        // هنا بننادي الـ callBack اللي جاي من الـ Home عشان يعمل refetch
+                                        
                                         if (callBack) callBack();
                                         onClose();
                                     }}

@@ -1,6 +1,6 @@
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
-import { Card } from "@heroui/react"; // ضفت Card عشان نلم الشكل
+import { Card } from "@heroui/react"; 
 import { useForm } from "react-hook-form";
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as zod from 'zod';
@@ -8,7 +8,7 @@ import axios from "axios";
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext";
-import { Mail, Lock, LogIn } from "lucide-react"; // أيقونات شكلها حلو
+import { Mail, Lock, LogIn } from "lucide-react"; 
 
 export default function Login() {
   const { setIsLoggedIn } = useContext(AuthContext);
@@ -49,7 +49,7 @@ export default function Login() {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      {/* استخدمت Card عشان الكود يبقى جوه "بوكس" شيك */}
+      
       <Card className="w-full max-w-[450px] p-8 shadow-2xl border-none rounded-[2.5rem] bg-white">
         
         <div className="text-center mb-8">

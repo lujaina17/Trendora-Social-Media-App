@@ -7,7 +7,7 @@ export default function PostHeader({ post, onDelete, onEdit, onUnsave }) {
   const [isSaved, setIsSaved] = useState(false);
   const token = localStorage.getItem('token');
   
-  // فك التوكن لمعرفة الـ ID الخاص بي (صاحب الحساب الحالي)
+  
   let myId = null;
   if (token) {
     try {
@@ -16,7 +16,7 @@ export default function PostHeader({ post, onDelete, onEdit, onUnsave }) {
     } catch (e) { console.error("Token Decode Error:", e); }
   }
 
-  // التأكد من حالة حفظ البوست من الـ LocalStorage
+ 
   useEffect(() => {
     const savedPosts = JSON.parse(localStorage.getItem("savedPosts") || "[]");
     setIsSaved(savedPosts.some(p => p._id === post._id));
@@ -35,8 +35,7 @@ export default function PostHeader({ post, onDelete, onEdit, onUnsave }) {
     }
   };
 
-  // --- أهم جزء: الحماية من الـ undefined ---
-  // لو الـ post.user مش موجود، بنعرض شكل افتراضي عشان الصفحة متبوظش
+ 
   if (!post?.user?._id) {
     return (
       <div className="w-full h-16 flex items-center px-4 text-gray-400 text-xs italic">
@@ -49,7 +48,7 @@ export default function PostHeader({ post, onDelete, onEdit, onUnsave }) {
     <div className="w-full h-16 flex items-center justify-between px-2">
       <div className="flex items-center">
         
-        {/* اللينك لبروفايل المستخدم - تأكدي أن "profile" بسمول في App.jsx */}
+        
         <Link to={`/profile/${post.user._id}`} className="flex items-center group">
           <Avatar 
             className="w-10 h-10 mr-3 cursor-pointer border-2 border-transparent group-hover:border-primary transition-all" 
@@ -84,7 +83,7 @@ export default function PostHeader({ post, onDelete, onEdit, onUnsave }) {
             {isSaved ? "Unsave Post" : "Save Post"}
           </DropdownItem>
 
-          {/* تظهر خيارات التعديل والمسح فقط لو أنا صاحب البوست */}
+          
           {post.user._id === myId && (
             <DropdownItem 
                 key="edit" 

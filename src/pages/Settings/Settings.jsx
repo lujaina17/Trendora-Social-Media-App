@@ -9,7 +9,7 @@ import { useState } from "react";
 export default function Settings() {
   const [isLoading, setIsLoading] = useState(false);
 
-  // الـ Validation Schema (نفس شروط الصورة)
+
   const validationSchema = Yup.object({
     password: Yup.string().required("Current password is required"),
     newPassword: Yup.string()
@@ -46,7 +46,7 @@ export default function Settings() {
 
         if (data.message === "success") {
           toast.success("Password updated successfully! 🔐");
-          // لو الـ API بعت Token جديد بنخزنه
+          
           if (data.token) localStorage.setItem("token", data.token);
           formik.resetForm();
         }

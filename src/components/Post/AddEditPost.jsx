@@ -3,8 +3,8 @@ import { Textarea } from "@heroui/input";
 import { Avatar } from "@heroui/avatar"; 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
-import { useState, useContext } from "react"; // ضفنا useContext
-import { AuthContext } from "../../context/AuthContext"; // ربطنا بالـ Context
+import { useState, useContext } from "react"; 
+import { AuthContext } from "../../context/AuthContext"; 
 import toast from "react-hot-toast";
 import { Image, Smile, SendHorizonal, Globe2, X } from "lucide-react"; 
 
@@ -15,7 +15,7 @@ export default function AddEditPost() {
     
     const queryClient = useQueryClient();
     
-    // نستخدم نفس الداتا اللي في الـ Navbar
+    
     const { userData } = useContext(AuthContext);
 
     const userName = userData?.name || "User";

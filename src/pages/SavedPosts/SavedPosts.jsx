@@ -12,7 +12,7 @@ export default function SavedPosts() {
 
 
 
-  // دالة لتحديث الـ state من الـ localStorage
+  
 
   const getSavedData = () => {
 
@@ -76,7 +76,7 @@ export default function SavedPosts() {
 
                 from="saved"
 
-                callBack={getSavedData} // بعتنا الدالة هنا عشان لما يعمل Unsave نناديها
+                callBack={getSavedData} 
 
               />
 

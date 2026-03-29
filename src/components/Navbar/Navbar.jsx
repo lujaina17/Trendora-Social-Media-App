@@ -20,7 +20,7 @@ export default function NavbarComponent() {
 
     function handleLogout() {
         localStorage.removeItem('token')
-        setIsLoggedIn(false) // خليتها false بدل null عشان تبقى منطقية أكتر مع Boolean
+        setIsLoggedIn(false)
         navigate('/login')
     }
 
@@ -99,7 +99,7 @@ export default function NavbarComponent() {
                             <DropdownItem 
                                 key="settings" 
                                 startContent={<Settings size={18}/>}
-                                onPress={() => navigate("/settings")} // ده بيوديكي لصفحة تغيير الباسورد
+                                onPress={() => navigate("/settings")} 
                                 className="font-bold"
                             >
                                 Settings

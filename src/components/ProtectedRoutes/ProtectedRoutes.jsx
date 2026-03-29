@@ -5,9 +5,7 @@ export default function ProtectedRoutes({ children }) {
 
     const isLogged = localStorage.getItem('token')
 
-    // mwgood => ... children
-    // not => login 
-
+ 
 
 
     if (isLogged) {

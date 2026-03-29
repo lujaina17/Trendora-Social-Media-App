@@ -7,22 +7,21 @@ import Loader from "../../components/Loader/Loader";
 export default function PostDetails() {
     const { postId } = useParams()
     const [postDetails, setPostDetails] = useState(null)
-    const [isLoading, setIsLoading] = useState(true) // حالة تحميل إضافية
+    const [isLoading, setIsLoading] = useState(true) 
 
     function getPostDetails() {
         setIsLoading(true);
         axios.get(`https://route-posts.routemisr.com/posts/${postId}`, {
             headers: {
-                // جربي الـ Header ده الأول، لو منفعش هنغيره لـ Authorization
+                
                 "token": localStorage.getItem('token')
             }
         }).then((res) => {
             console.log("Full API Response:", res.data); 
 
-            // التعديل الجوهري هنا:
+            
             if (res.data && res.data.data && res.data.data.post) {
-                // بنسيف الـ post نفسه عشان الـ PostCard يشوفه
-                // وبنأكد إن الـ id موجود عشان الكومنتات تشتغل
+                
                 const postData = res.data.data.post;
                 setPostDetails({ ...postData, id: postData._id || postData.id }); 
             } else {

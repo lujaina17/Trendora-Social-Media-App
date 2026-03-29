@@ -282,7 +282,7 @@ export default function Register() {
 
   <form onSubmit={handleSubmit(handelRegister)}>
 
-    {/* الفورم كله زي ما هو بدون أي تغيير */}
+  
 
   </form>
 

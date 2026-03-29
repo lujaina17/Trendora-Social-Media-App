@@ -26,7 +26,7 @@ export default function MyPosts() {
 
     if (isLoading) return <SkeletonComponent />;
 
-    // السطر اللي فيه اللغز كله:
+   
     const myPosts = data?.data?.data?.posts || [];
 
     return (

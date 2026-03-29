@@ -26,7 +26,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 const routes = createBrowserRouter([
-  // http://localhost:5173/post-details/68e2c0198c0ff7c015caa2a7
+  
   {
     path: '', element: <MainLayout />, children: [
       { path: '', element: <ProtectedRoutes><Home /> </ProtectedRoutes> },

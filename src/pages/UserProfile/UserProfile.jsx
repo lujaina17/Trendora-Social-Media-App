@@ -22,7 +22,6 @@ export default function UserProfile() {
 
 
 
-  // 1. جلب بيانات البروفايل (الاسم، الصورة، الكفر)
 
   const { data: profileRes, isLoading: profileLoading } = useQuery({
 
@@ -40,7 +39,6 @@ export default function UserProfile() {
 
 
 
-  // 2. جلب البوستات (المسار اللي جاب 8 بوستات في الكونسول)
 
   const { data: postsRes, isLoading: postsLoading } = useQuery({
 
@@ -58,7 +56,7 @@ export default function UserProfile() {
 
 
 
-  // استخراج البيانات بناءً على الـ Console Log بتاعك بالظبط
+
 
   const user = profileRes?.data?.data?.user;
 
@@ -66,13 +64,13 @@ export default function UserProfile() {
 
  
 
-  // السطر ده هو اللي كان ناقصه ".data" زيادة عشان يوصل للـ 8 بوستات
+
 
   const userPosts = postsRes?.data?.data?.posts || [];
 
 
 
-  // ميوتيشن الفولو
+
 
   const { mutate: followUser, isPending } = useMutation({
 
@@ -110,7 +108,7 @@ export default function UserProfile() {
 
          
 
-          {/* الكفر */}
+      
 
           <div className="h-[200px] md:h-[350px] overflow-hidden rounded-b-xl bg-gradient-to-b from-gray-100 to-gray-200">
 
@@ -128,7 +126,7 @@ export default function UserProfile() {
 
 
 
-          {/* بيانات اليوزر (Avatar, Name, Follow Button) */}
+         
 
           <div className="px-6 pb-6 flex flex-col md:flex-row items-center md:items-end justify-between -mt-16 md:-mt-20 relative z-10">
 
@@ -192,7 +190,6 @@ export default function UserProfile() {
 
      
 
-      {/* عرض البوستات الـ 8 */}
 
       <div className="max-w-[700px] mx-auto mt-8 px-4">
 
@@ -220,7 +217,7 @@ export default function UserProfile() {
 
             userPosts.map((post) => (
 
-              /* بنبعت بيانات اليوزر للـ PostCard عشان يظهر الاسم والصورة في الهيدر */
+              
 
               <PostCard key={post._id} post={{ ...post, user }} />
 

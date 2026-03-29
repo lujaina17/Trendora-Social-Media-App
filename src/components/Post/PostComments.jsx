@@ -12,7 +12,7 @@ export default function PostComments({ post, from, callBack, show, setShow }) {
     const [commentBody, setCommentBody] = useState('');
     const queryClient = useQueryClient();
 
-    // 1. دالة إضافة كومنت جديد (POST)
+    
     function addComment() {
         const postId = post?.id || post?._id;
         return axios.post(`https://route-posts.routemisr.com/posts/${postId}/comments`, 
@@ -21,23 +21,22 @@ export default function PostComments({ post, from, callBack, show, setShow }) {
         );
     }
 
-    // 2. الميوتيشن الخاص بالإضافة
     const { mutate: addCommentMutation, isPending: isAdding } = useMutation({
         mutationFn: addComment,
         onSuccess: () => {
             setCommentBody('');
-            setShow(false); // نقفل الأنبوت بعد النجاح
-            queryClient.invalidateQueries(['hamada']); // تحديث البيانات في الكاش
+            setShow(false); 
+            queryClient.invalidateQueries(['hamada']); 
             toast.success("Comment added successfully!");
             
-            // لو إحنا في صفحة التفاصيل، نحدث لستة الكومنتات فوراً
+          
             if (from === 'details') getPostComments();
-            if (callBack) callBack(); // تحديث الأب لو محتاج
+            if (callBack) callBack();
         },
         onError: () => toast.error("Failed to add comment")
     });
 
-    // 3. دالة جلب الكومنتات (GET) - اللي إنتي كنتِ محتاجاها
+   
    function getPostComments() {
     const postId = post?.id || post?._id;
     if (!postId) return;
@@ -45,7 +44,7 @@ export default function PostComments({ post, from, callBack, show, setShow }) {
     axios.get(`https://route-posts.routemisr.com/posts/${postId}/comments`, {
         headers: { token: localStorage.getItem('token') }
     }).then((res) => {
-        // بصي هنا.. الـ Console بيقول إن الكومنتات جوه res.data.data.comments
+       
         console.log("Found them!", res.data.data.comments); 
         
         const commentsList = res.data.data.comments || [];
@@ -54,7 +53,7 @@ export default function PostComments({ post, from, callBack, show, setShow }) {
         console.error("Error fetching comments:", err);
     });
 }
-    // 4. تفعيل جلب البيانات عند فتح صفحة التفاصيل
+    
     useEffect(() => {
         if (from === 'details' && post) {
             getPostComments();
@@ -95,7 +94,7 @@ export default function PostComments({ post, from, callBack, show, setShow }) {
                 </div>
             )}
 
-            {/* عرض الكومنتات بناءً على الصفحة (Details vs Home) */}
+            
             <div className="my-4 space-y-3">
                 {from === 'details' ? (
                     Array.isArray(visibleComments) && visibleComments.length > 0 ? (
@@ -117,7 +116,7 @@ export default function PostComments({ post, from, callBack, show, setShow }) {
                         <p className="text-gray-400 text-center text-xs py-4 italic">No comments on this post yet.</p>
                     )
                 ) : (
-                    /* شكل الكومنت الواحد اللي بيظهر في الـ Home */
+                    
                     post.topComment && (
                         <div className="flex gap-2 text-start items-start opacity-90">
                             <img 
@@ -133,7 +132,7 @@ export default function PostComments({ post, from, callBack, show, setShow }) {
                     )
                 )}
 
-                {/* زرار عرض التفاصيل لو إحنا في الـ Home */}
+               
                 {from !== 'details' && (
                     <Link 
                         className='text-xs font-bold text-blue-600 hover:underline' 

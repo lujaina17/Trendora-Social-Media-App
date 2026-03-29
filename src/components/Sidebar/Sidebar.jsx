@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 
 export default function Sidebar() {
-  // جلب عدد غير المقروء وتحديثه كل 5 ثواني
+ 
   const { data: unreadData } = useQuery({
     queryKey: ["unread-count"],
     queryFn: () => axios.get("https://route-posts.routemisr.com/notifications/unread-count", {

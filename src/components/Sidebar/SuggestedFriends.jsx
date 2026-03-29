@@ -2,12 +2,12 @@ import { Card, Button, Avatar, Spinner } from "@heroui/react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { Link } from "react-router-dom"; // تأكدي إن الحرف L كابيتال
+import { Link } from "react-router-dom"; 
 
 export default function SuggestedFriends() {
   const queryClient = useQueryClient();
 
-  // 1. جلب الاقتراحات من الـ API
+  
   const { data, isLoading } = useQuery({
     queryKey: ["suggestions"],
     queryFn: () =>
@@ -16,7 +16,7 @@ export default function SuggestedFriends() {
       }),
   });
 
-  // 2. ميوتيشن الفولو
+  
   const { mutate: followUser, variables: activeId, isPending } = useMutation({
     mutationFn: (userId) =>
       axios.put(
@@ -26,7 +26,7 @@ export default function SuggestedFriends() {
       ),
     onSuccess: () => {
       toast.success("Followed! 🎉");
-      // تحديث البيانات في كل الصفحات المفتوحة
+      
       queryClient.invalidateQueries({ queryKey: ["userProfile"] });
       queryClient.invalidateQueries({ queryKey: ["suggestions"] });
     },
@@ -52,7 +52,7 @@ export default function SuggestedFriends() {
         {suggestedUsers.map((user) => (
           <div key={user._id} className="flex items-center justify-between p-2 hover:bg-gray-50 rounded-xl transition-all group">
             
-            {/* الجزء الخاص بالصورة والاسم - مغلف بـ Link عشان يفتح البروفايل */}
+            
             <Link 
               to={`/profile/${user._id}`} 
               className="flex gap-3 items-center overflow-hidden cursor-pointer"
@@ -72,7 +72,7 @@ export default function SuggestedFriends() {
               </div>
             </Link>
 
-            {/* زرار الفولو */}
+            
             <Button
               size="sm"
               color="primary"

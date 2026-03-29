@@ -21,10 +21,9 @@ export default function PostReactions({ post, onCommentClick }) {
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [shareComment, setShareComment] = useState("");
 
-    // تحديد هل أنا عامل لايك للبوست ده ولا لأ
     const isLiked = post?.likes?.some(like => (like._id === userData?._id || like === userData?._id));
 
-    // --- 1. لايك صاروخي (Optimistic Update) ---
+    
     const { mutate: toggleLike } = useMutation({
         mutationFn: () => axios.put(`https://route-posts.routemisr.com/posts/${post._id}/like`, {}, {
             headers: { token: localStorage.getItem('token') }
@@ -52,10 +51,10 @@ export default function PostReactions({ post, onCommentClick }) {
         onSettled: () => queryClient.invalidateQueries(['hamada'])
     });
 
-    // --- 2. ميوتيشن الشير (باستخدام الـ API اللي بعتيه) ---
+    
     const { mutate: handleShare, isPending: isSharing } = useMutation({
         mutationFn: (content) => {
-            // حل مشكلة الشير الفاضي: لو مكتبش حاجة بنبعت جملة بسيطة
+           
             const bodyContent = content.trim() === "" ? "Shared this post" : content;
             return axios.post(
                 `https://route-posts.routemisr.com/posts/${post._id}/share`, 
@@ -77,26 +76,26 @@ export default function PostReactions({ post, onCommentClick }) {
     return (
         <>
             <div className="grid grid-cols-3 border-y border-gray-100 py-1 w-full my-3">
-                {/* زرار اللايك */}
+               
                 <button onClick={() => toggleLike()} className={`flex justify-center items-center gap-2 py-2 rounded-lg transition-all active:scale-90 ${isLiked ? 'text-blue-600' : 'text-gray-600'}`}>
                     <ThumbsUp size={20} fill={isLiked ? "currentColor" : "none"} />
                     <span className="font-semibold text-sm">Like {post?.likesCount > 0 && `(${post.likesCount})`}</span>
                 </button>
 
-                {/* زرار الكومنت */}
+                
                 <button onClick={onCommentClick} className="flex justify-center items-center gap-2 py-2 rounded-lg hover:bg-gray-50 text-gray-600">
                     <MessageSquare size={20} />
                     <span className="font-semibold text-sm">Comment</span>
                 </button>
 
-                {/* زرار الشير */}
+                
                 <button onClick={onOpen} className="flex justify-center items-center gap-2 py-2 rounded-lg hover:bg-gray-50 text-gray-600">
                     <Share2 size={20} />
                     <span className="font-semibold text-sm">Share</span>
                 </button>
             </div>
 
-            {/* مودال الشير - Facebook Style */}
+            
             <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="blur">
                 <ModalContent>
                     {(onClose) => (
@@ -114,7 +113,7 @@ export default function PostReactions({ post, onCommentClick }) {
                                     onChange={(e) => setShareComment(e.target.value)}
                                     className="text-lg"
                                 />
-                                {/* معاينة البوست اللي هيتشير */}
+                                
                                 <div className="mt-3 p-3 border-l-4 border-gray-300 bg-gray-50 rounded-r-lg">
                                     <p className="text-xs font-bold text-gray-400 uppercase mb-1">{post.user?.name}'s post</p>
                                     <p className="text-sm text-gray-600 line-clamp-2">{post.body}</p>
