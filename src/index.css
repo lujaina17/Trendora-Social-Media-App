@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@plugin './hero.js';
+/* Note: You may need to change the path to fit your project structure */
+@source '../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+@custom-variant dark (&:is(.dark *));
+
+
+/* @layer base {
+  h2 {
+@apply  
+
+}
+} */
+
+@layer utilities {
+  .alert {
+    @apply text-red-500 my-2 mx-1 border border-slate-200 px-4 py-2 rounded-md fixed z-90 top-6 left-1/2 -translate-x-1/2 bg-white;
+  }
+}
